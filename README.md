@@ -43,4 +43,5 @@
 
 ## Credits
 
-All credits go to the respective owners.
+- All credits go to the respective owners.
+- Android app built by [@itsprofessorX](https://github.com/itsprofessorX).
