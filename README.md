@@ -33,6 +33,16 @@
 
 ---
 
+## App Screenshots
+
+<p align="center">
+  <img src="screenshots/home.png" alt="Play4u Home Screenshot" width="280" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/player.png" alt="Play4u Player Screenshot" width="280" />
+</p>
+
+---
+
 ## Download & Install
 
 1. Open the **[Latest Release](https://github.com/itsprofessorX/Play4u-Android-Project/releases/latest)** page.
