@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer glowing violet-purple squircle frame -->
+    <path android:pathData="M34,8 H74 A26,26 0 0,1 100,34 V74 A26,26 0 0,1 74,100 H34 A26,26 0 0,1 8,74 V34 A26,26 0 0,1 34,8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="12"
+                android:startY="10"
+                android:endX="96"
+                android:endY="98"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#8C68FF" />
+                <item android:offset="0.55" android:color="#7B46F5" />
+                <item android:offset="1.0" android:color="#B34BF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Dark inner rim -->
+    <path
+        android:fillColor="#170E36"
+        android:pathData="M35,13 H73 A22,22 0 0,1 95,35 V73 A22,22 0 0,1 73,95 H35 A22,22 0 0,1 13,73 V35 A22,22 0 0,1 35,13 Z" />
+
+    <!-- Deep purple-indigo squircle interior -->
+    <path android:pathData="M36,16 H72 A20,20 0 0,1 92,36 V72 A20,20 0 0,1 72,92 H36 A20,20 0 0,1 16,72 V36 A20,20 0 0,1 36,16 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="22"
+                android:startY="16"
+                android:endX="86"
+                android:endY="92"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#49338A" />
+                <item android:offset="0.45" android:color="#271659" />
+                <item android:offset="1.0" android:color="#150B36" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle inner border highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="1.2"
+        android:strokeColor="#40FFFFFF"
+        android:pathData="M36,16.6 H72 A19.4,19.4 0 0,1 91.4,36 V72 A19.4,19.4 0 0,1 72,91.4 H36 A19.4,19.4 0 0,1 16.6,72 V36 A19.4,19.4 0 0,1 36,16.6 Z" />
+
+    <!-- Top glossy glass reflection -->
+    <path android:pathData="M36,16 H72 A20,20 0 0,1 92,36 V44 C72,39 36,39 16,44 V36 A20,20 0 0,1 36,16 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="16"
+                android:endX="54"
+                android:endY="44"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#36FFFFFF" />
+                <item android:offset="1.0" android:color="#06FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Rounded luminous white-to-lavender Play triangle -->
+    <path android:pathData="M41.5,33.5 C41.5,30.2 45.1,28.2 47.9,29.9 L75.5,46.6 C78.2,48.2 78.2,52.2 75.5,53.8 L47.9,70.5 C45.1,72.2 41.5,70.2 41.5,66.9 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="41"
+                android:startY="31"
+                android:endX="76"
+                android:endY="68"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="0.48" android:color="#C6B5FF" />
+                <item android:offset="1.0" android:color="#E58CFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,10 +1,7 @@
 name: Play4u Android Build
 
+# Manual trigger only — new commits will NOT auto-start a build
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
   workflow_dispatch:
 
 permissions:

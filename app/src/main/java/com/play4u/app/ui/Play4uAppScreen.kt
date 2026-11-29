@@ -1,7 +1,5 @@
 package com.play4u.app.ui
 
-import android.content.Intent
-import android.net.Uri
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
@@ -11,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,7 +30,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
@@ -53,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,7 +78,6 @@ fun Play4uAppScreen(
     startUrl: String = Play4uWebController.HOME_URL,
     onExitApp: () -> Unit
 ) {
-    val context = LocalContext.current
     var selectedTab by remember { mutableStateOf(Play4uTab.HOME) }
 
     BackHandler(enabled = true) {
@@ -90,11 +86,37 @@ fun Play4uAppScreen(
         }
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(AmoledBlack)
     ) {
+        val isCompactPhone = maxWidth < 360.dp
+        val isLargePhone = maxWidth >= 420.dp
+
+        val topBarHeight = when {
+            isCompactPhone -> 48.dp
+            isLargePhone -> 56.dp
+            else -> 52.dp
+        }
+        val logoIconSize = when {
+            isCompactPhone -> 25.dp
+            isLargePhone -> 30.dp
+            else -> 28.dp
+        }
+        val logoFontSize = when {
+            isCompactPhone -> 18.sp
+            isLargePhone -> 21.sp
+            else -> 19.sp
+        }
+        val bottomBarHeight = when {
+            isCompactPhone -> 58.dp
+            isLargePhone -> 66.dp
+            else -> 62.dp
+        }
+        val navIconSize = if (isCompactPhone) 19.dp else 21.dp
+        val navLabelSize = if (isCompactPhone) 9.sp else 10.sp
+
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = AmoledBlack,
@@ -110,85 +132,75 @@ fun Play4uAppScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp)
-                                .padding(horizontal = 8.dp),
+                                .height(topBarHeight)
+                                .padding(horizontal = if (isCompactPhone) 6.dp else 12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             if (controller.canGoBack) {
-                                IconButton(onClick = { controller.goBack() }) {
+                                IconButton(
+                                    onClick = { controller.goBack() },
+                                    modifier = Modifier.size(if (isCompactPhone) 38.dp else 42.dp)
+                                ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                         contentDescription = "Back",
-                                        tint = Color.White
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
+                                Spacer(modifier = Modifier.width(4.dp))
                             } else {
-                                Spacer(modifier = Modifier.width(12.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
                             }
 
-                            Text(
-                                text = "PLAY",
-                                color = Color.White,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Black,
-                                letterSpacing = 1.sp
-                            )
-                            Text(
-                                text = "4U",
-                                color = Play4uPurple,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Black
+                            // Website Play4u Logo
+                            Play4uBrandLogo(
+                                iconSize = logoIconSize,
+                                fontSize = logoFontSize
                             )
 
-                            if (controller.canGoBack && controller.pageTitle.isNotBlank() && controller.pageTitle != "Play4u") {
+                            if (controller.canGoBack &&
+                                controller.pageTitle.isNotBlank() &&
+                                !controller.pageTitle.startsWith("Play4u")
+                            ) {
                                 Text(
                                     text = "  •  ${controller.pageTitle}",
                                     color = TextMuted,
-                                    fontSize = 12.sp,
+                                    fontSize = if (isCompactPhone) 11.sp else 12.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .padding(end = 8.dp)
+                                        .padding(end = 6.dp)
                                 )
                             } else {
                                 Spacer(modifier = Modifier.weight(1f))
                             }
 
-                            IconButton(onClick = {
-                                selectedTab = Play4uTab.SEARCH
-                                controller.focusSearchBar()
-                            }) {
+                            IconButton(
+                                onClick = {
+                                    selectedTab = Play4uTab.SEARCH
+                                    controller.focusSearchBar()
+                                },
+                                modifier = Modifier.size(if (isCompactPhone) 38.dp else 42.dp)
+                            ) {
                                 Icon(
                                     imageVector = Icons.Default.Search,
                                     contentDescription = "Search",
                                     tint = Color.White,
-                                    modifier = Modifier.size(21.dp)
+                                    modifier = Modifier.size(if (isCompactPhone) 19.dp else 21.dp)
                                 )
                             }
 
-                            IconButton(onClick = {
-                                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_SUBJECT, controller.pageTitle)
-                                    putExtra(Intent.EXTRA_TEXT, controller.currentUrl)
-                                }
-                                context.startActivity(Intent.createChooser(shareIntent, "Share via"))
-                            }) {
-                                Icon(
-                                    imageVector = Icons.Default.Share,
-                                    contentDescription = "Share",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-
-                            IconButton(onClick = { controller.reload() }) {
+                            IconButton(
+                                onClick = { controller.reload() },
+                                modifier = Modifier.size(if (isCompactPhone) 38.dp else 42.dp)
+                            ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
                                     contentDescription = "Reload",
                                     tint = Color.White,
-                                    modifier = Modifier.size(21.dp)
+                                    modifier = Modifier.size(if (isCompactPhone) 19.dp else 21.dp)
                                 )
                             }
                         }
@@ -226,7 +238,7 @@ fun Play4uAppScreen(
                         NavigationBar(
                             containerColor = AmoledBlack,
                             tonalElevation = 0.dp,
-                            modifier = Modifier.height(62.dp)
+                            modifier = Modifier.height(bottomBarHeight)
                         ) {
                             val items = listOf(
                                 Triple(Play4uTab.HOME, Icons.Default.Home, Play4uWebController.HOME_URL),
@@ -254,16 +266,20 @@ fun Play4uAppScreen(
                                         Icon(
                                             imageVector = icon,
                                             contentDescription = tab.label,
-                                            modifier = Modifier.size(21.dp)
+                                            modifier = Modifier.size(navIconSize)
                                         )
                                     },
                                     label = {
                                         Text(
                                             text = tab.label,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.SemiBold
+                                            fontSize = navLabelSize,
+                                            fontWeight = FontWeight.SemiBold,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     },
+                                    alwaysShowLabel = true,
                                     colors = NavigationBarItemDefaults.colors(
                                         selectedIconColor = Play4uPurple,
                                         selectedTextColor = Play4uPurpleLight,
@@ -299,7 +315,7 @@ fun Play4uAppScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(AmoledBlack)
-                            .padding(28.dp),
+                            .padding(horizontal = if (isCompactPhone) 20.dp else 28.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Column(
@@ -310,14 +326,15 @@ fun Play4uAppScreen(
                                 imageVector = Icons.Default.WifiOff,
                                 contentDescription = "Offline",
                                 tint = Play4uPurple,
-                                modifier = Modifier.size(52.dp)
+                                modifier = Modifier.size(if (isCompactPhone) 44.dp else 52.dp)
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
                                 text = "Connection interrupted",
                                 color = Color.White,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold
+                                fontSize = if (isCompactPhone) 18.sp else 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
