@@ -1,23 +1,30 @@
-name: Play4u Android Build
+name: Build and Publish Play4u
 
-# Manual trigger only — new commits will NOT auto-start a build
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.0)'
+        required: true
+        default: 'v2.0'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  android-build:
-    name: Build Play4u Debug APK
+  build:
+    name: Build Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Clean legacy TMDB source files
+      - name: Clean Legacy Source Files
         shell: bash
         run: |
           rm -rf app/src/main/java/com/play4u/app/components \
@@ -27,7 +34,7 @@ jobs:
                  app/src/main/java/com/play4u/app/screens \
                  app/src/main/java/com/play4u/app/viewmodel
 
-      - name: Set up JDK 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -60,18 +67,24 @@ jobs:
             "build-tools;35.0.0" \
             "platform-tools"
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Build debug APK
-        run: |
-          chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace :app:assembleDebug
-
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
         with:
-          name: Play4u-Debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+          gradle-version: 8.9
+
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare Play4u.apk
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/*.apk out/Play4u.apk
+          ls -lh out
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Play4u ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: out/Play4u.apk
