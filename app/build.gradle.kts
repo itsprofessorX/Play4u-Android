@@ -17,21 +17,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    sourceSets {
-        getByName("main") {
-            java.srcDirs("src/main/java")
-            kotlin.srcDirs("src/main/java")
-            java.exclude(
-                "com/play4u/app/components/**",
-                "com/play4u/app/data/**",
-                "com/play4u/app/database/**",
-                "com/play4u/app/navigation/**",
-                "com/play4u/app/screens/**",
-                "com/play4u/app/viewmodel/**"
-            )
-        }
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
