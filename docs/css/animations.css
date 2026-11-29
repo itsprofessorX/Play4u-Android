@@ -1,0 +1,126 @@
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -24px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-18px, 18px, 0) scale(0.96);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes deviceFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes screenSwap {
+  from {
+    opacity: 0.25;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes qrSweep {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(360%);
+    opacity: 0;
+  }
+}
+
+@keyframes livePulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.aurora-orb {
+  animation: auroraDrift 11s ease-in-out infinite alternate;
+}
+
+.aurora-orb.orb-secondary {
+  animation-delay: -5s;
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.85s var(--ease-spring) both;
+}
+
+.phone-float {
+  animation: deviceFloat 5.2s ease-in-out infinite;
+}
+
+.screen-swapping {
+  animation: screenSwap 0.38s var(--ease-spring) both;
+}
+
+.qr-scan-beam {
+  animation: qrSweep 3.1s ease-in-out infinite;
+}
+
+.live-dot::after {
+  animation: livePulse 2.2s infinite;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.72s var(--ease-spring), transform 0.72s var(--ease-spring);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

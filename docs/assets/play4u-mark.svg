@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <linearGradient id="frameGrad" x1="12%" y1="10%" x2="90%" y2="92%">
+      <stop offset="0%" stop-color="#8C68FF"/>
+      <stop offset="55%" stop-color="#7B46F5"/>
+      <stop offset="100%" stop-color="#B34BF8"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="20%" y1="15%" x2="80%" y2="88%">
+      <stop offset="0%" stop-color="#49338A"/>
+      <stop offset="45%" stop-color="#271659"/>
+      <stop offset="100%" stop-color="#150B36"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="playGrad" x1="15%" y1="10%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#C6B5FF"/>
+      <stop offset="100%" stop-color="#E58CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="92" height="92" rx="26" fill="url(#frameGrad)"/>
+  <rect x="13" y="13" width="82" height="82" rx="22" fill="#170E36"/>
+  <rect x="16" y="16" width="76" height="76" rx="20" fill="url(#bodyGrad)" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.2"/>
+  <path d="M16 36 C16 24.95 24.95 16 36 16 L72 16 C83.05 16 92 24.95 92 36 L92 44 C72 39 36 39 16 44 Z" fill="url(#glassGrad)"/>
+  <path d="M41.5 33.5 C41.5 30.2 45.1 28.2 47.9 29.9 L75.5 46.6 C78.2 48.2 78.2 52.2 75.5 53.8 L47.9 70.5 C45.1 72.2 41.5 70.2 41.5 66.9 Z" fill="url(#playGrad)"/>
+</svg>

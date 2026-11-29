@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play4u — Android App</title>
+  <link rel="icon" type="image/svg+xml" href="assets/play4u-mark.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-primary"></div>
+    <div class="aurora-orb orb-secondary"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <img src="assets/play4u-mark.svg" alt="Play4u Logo" />
+        <span>Play<em>4u</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#preview">Preview</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#credits">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero hero-enter">
+      <div>
+        <div class="release-badge">
+          <span class="live-dot"></span>
+          <span>Latest Build • Play4u.apk</span>
+        </div>
+        <h1>
+          Watch HD Movies &amp; Series on <span>Play4u</span>
+        </h1>
+        <p class="hero-sub">
+          Pure <strong>#000000</strong> AMOLED Android app for <strong>play4u.org</strong> with responsive phone UI, smooth scrolling, auto-landscape fullscreen playback, and Picture-in-Picture.
+        </p>
+        <a class="btn-primary" href="https://github.com/itsprofessorX/Play4u-Android-Project/releases/latest/download/Play4u.apk" download>
+          Download Play4u.apk
+        </a>
+      </div>
+
+      <!-- Starting Home Screen (Default First Tab) + Switcher + Direct QR Scanner on the Side -->
+      <div id="preview" class="side-stage">
+        <div class="device-shell phone-float">
+          <img
+            id="devicePreviewImg"
+            src="assets/screenshots/home-preview.png"
+            alt="Play4u Starting Home Screen"
+          />
+        </div>
+
+        <div class="tab-switch" role="tablist" aria-label="App Screen Switcher">
+          <button
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-screen="assets/screenshots/home-preview.png"
+            data-alt="Play4u Home Screen"
+          >
+            Home Screen
+          </button>
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-screen="assets/screenshots/player-preview.png"
+            data-alt="Play4u Video Player Screen"
+          >
+            Video Player
+          </button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-label">Scan QR to Download</div>
+          <div class="qr-frame">
+            <img src="assets/qr-download.svg" alt="Play4u.apk Direct Download QR Code" />
+            <div class="qr-scan-beam" aria-hidden="true"></div>
+          </div>
+          <div class="qr-hint">Scan directly with your phone</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog" class="reveal-block">
+      <h2 class="sec-title">Changelogs</h2>
+      <p class="sec-sub">Latest build and release updates.</p>
+      <div class="changelog-list">
+        <article class="log-card latest">
+          <div class="log-head">
+            <div>
+              <span class="log-ver">Latest Build — v2.0</span>
+              <span class="log-pill">Latest</span>
+            </div>
+            <span class="log-date">Play4u.apk</span>
+          </div>
+          <ul>
+            <li>Connected directly to <strong>https://play4u.org/</strong> for live HD movies, series, and search.</li>
+            <li>Added official Play4u logo mark and wordmark in the app bar and launcher icon.</li>
+            <li>Responsive across compact, standard, and large phones with smooth vertical scrolling.</li>
+            <li>Fullscreen video with automatic landscape rotation and Picture-in-Picture (PiP).</li>
+            <li>Removed share and Telegram buttons/links and added owner + builder credits.</li>
+          </ul>
+        </article>
+
+        <article class="log-card">
+          <div class="log-head">
+            <span class="log-ver">v1.0</span>
+            <span class="log-date">Initial Release</span>
+          </div>
+          <ul>
+            <li>Initial Android project setup with dark theme foundation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="credits" class="reveal-block">
+      <div class="credit-card">
+        <h2 class="sec-title" style="margin-bottom: 0;">Credits</h2>
+        <p>
+          All credits go to owner. Android app built by <a href="https://github.com/itsprofessorX">@itsprofessorX</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>All credits go to owner • Built by <strong style="color: var(--purple-soft);">@itsprofessorX</strong></div>
+      <div>Play4u</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
