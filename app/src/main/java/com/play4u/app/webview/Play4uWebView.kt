@@ -14,11 +14,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -30,20 +28,17 @@ fun Play4uWebView(
     AndroidView(
         modifier = modifier,
         factory = { context ->
-            val swipeRefresh = SwipeRefreshLayout(context).apply {
-                setColorSchemeColors(Color.parseColor("#8957F5"))
-                setProgressBackgroundColorSchemeColor(Color.parseColor("#161620"))
+            WebView(context).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-            }
-
-            val webView = WebView(context).apply {
                 setBackgroundColor(Color.BLACK)
-                overScrollMode = View.OVER_SCROLL_NEVER
-                isVerticalScrollBarEnabled = false
+                isFocusable = true
+                isFocusableInTouchMode = true
+                isVerticalScrollBarEnabled = true
                 isHorizontalScrollBarEnabled = false
+                scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
 
                 settings.apply {
                     javaScriptEnabled = true
@@ -99,7 +94,6 @@ fun Play4uWebView(
                         }
                         controller.isLoading = false
                         controller.canGoBack = view?.canGoBack() == true
-                        swipeRefresh.isRefreshing = false
                         injectAppEnhancements(view)
                     }
 
@@ -142,7 +136,6 @@ fun Play4uWebView(
                         if (request?.isForMainFrame == true) {
                             controller.hasError = true
                             controller.isLoading = false
-                            swipeRefresh.isRefreshing = false
                             controller.errorMessage = error?.description?.toString()
                                 ?: "Unable to connect to play4u.org"
                         }
@@ -157,7 +150,6 @@ fun Play4uWebView(
                         }
                         if (newProgress >= 90) {
                             controller.isLoading = false
-                            swipeRefresh.isRefreshing = false
                         }
                     }
 
@@ -217,27 +209,9 @@ fun Play4uWebView(
                     }
                 }
 
+                controller.webView = this
                 loadUrl(initialUrl)
             }
-
-            swipeRefresh.setOnRefreshListener {
-                webView.reload()
-            }
-
-            swipeRefresh.setOnChildScrollUpCallback { _, _ ->
-                controller.isFullscreenVideo || webView.scrollY > 0
-            }
-
-            swipeRefresh.addView(
-                webView,
-                FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
-            )
-
-            controller.webView = webView
-            swipeRefresh
         },
         update = { }
     )
@@ -263,9 +237,13 @@ private fun injectAppEnhancements(view: WebView?) {
                 style.textContent = `
                     html, body {
                         width: 100% !important;
-                        max-width: 100vw !important;
-                        overflow-x: hidden !important;
-                        overscroll-behavior-y: contain;
+                        max-width: 100% !important;
+                        min-height: 100% !important;
+                        height: auto !important;
+                        overflow-x: clip !important;
+                        overflow-y: auto !important;
+                        -webkit-overflow-scrolling: touch !important;
+                        touch-action: pan-y !important;
                         -webkit-text-size-adjust: 100%;
                     }
                     *, *::before, *::after {
