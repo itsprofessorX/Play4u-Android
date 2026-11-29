@@ -51,9 +51,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -116,6 +119,7 @@ fun Play4uAppScreen(
         }
         val navIconSize = if (isCompactPhone) 19.dp else 21.dp
         val navLabelSize = if (isCompactPhone) 9.sp else 10.sp
+        val creditFontSize = if (isCompactPhone) 9.sp else 10.sp
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -153,7 +157,6 @@ fun Play4uAppScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                             }
 
-                            // Website Play4u Logo
                             Play4uBrandLogo(
                                 iconSize = logoIconSize,
                                 fontSize = logoFontSize
@@ -234,6 +237,29 @@ fun Play4uAppScreen(
                         HorizontalDivider(
                             thickness = 0.5.dp,
                             color = Color(0xFF161622)
+                        )
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(color = TextMuted)) {
+                                    append("All credits go to owner • App by ")
+                                }
+                                withStyle(
+                                    SpanStyle(
+                                        color = Play4uPurpleLight,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                ) {
+                                    append("@itsprofessorX")
+                                }
+                            },
+                            fontSize = creditFontSize,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(AmoledBlack)
+                                .padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                         NavigationBar(
                             containerColor = AmoledBlack,
